@@ -13,7 +13,8 @@ public class SwipeMinigame : MonoBehaviour
     const float maxSwipeTime = 1f;
     float timer;
     float positionCooldown = 0.5f;
-    float failTime = 3f;
+    float difficulty = 0.9f;
+    float failTime;
     int randomPosition;
     int score;
     bool canGetScore = true;
@@ -55,17 +56,30 @@ public class SwipeMinigame : MonoBehaviour
             randomPosition = 4;
         }
 
+        if (swipeDirection.text == "Great Job!")
+        {
+            swipeDirection.color = Color.green;
+        }
+        else if (randomPosition == 4)
+        {
+            swipeDirection.color = Color.red;
+        }
+        else
+        {
+            swipeDirection.color = Color.white;
+        }
+
         foreach (var touch in Touch.activeTouches)
         {
-            //if (touch.phase == TouchPhase.Began)
-            //{
-            //    startPosition = touch.screenPosition;
-            //}
+                //if (touch.phase == TouchPhase.Began)
+                //{
+                //    startPosition = touch.screenPosition;
+                //}
 
-            if (touch.phase == TouchPhase.Moved) // Check if finger has moved
-            {
-                CheckSwipe(touch);
-            }
+                if (touch.phase == TouchPhase.Moved) // Check if finger has moved
+                {
+                    CheckSwipe(touch);
+                }
         }
 
         scoreText.text = "Score: " + score;
@@ -75,6 +89,8 @@ public class SwipeMinigame : MonoBehaviour
     {
         randomPosition = Random.Range(0, 4);
         canGetScore = true;
+        difficulty = difficulty + 0.1f;
+        failTime = 4f / Mathf.Sqrt(difficulty);
         if (randomPosition == 0)
         {
             swipeDirection.text = "Swipe Right";
@@ -93,6 +109,21 @@ public class SwipeMinigame : MonoBehaviour
         }
     }
 
+    void ResetGame()
+    {
+        score = 0;
+        timer = 0;
+        difficulty = 0.9f;
+    }
+
+    void SuccessfulSwipe()
+    {
+        canGetScore = false;
+        timer = 0;
+        swipeDirection.text = "Great Job!";
+        score++;
+    }
+
     void OnSwipe(Vector2 vector2) // Giving score if player swipes in the right direction
     {
         switch (vector2.x, vector2.y)
@@ -100,15 +131,11 @@ public class SwipeMinigame : MonoBehaviour
             case (1, 0):
                 if (randomPosition == 0 && canGetScore)
                 {
-                    canGetScore = false;
-                    timer = 0;
-                    swipeDirection.text = "Great Job!";
-                    score++;
+                    SuccessfulSwipe();
                 }
                 else if (randomPosition == 4)
                 {
-                    score = 0;
-                    timer = 0;
+                    ResetGame();
                     ShowDirection();
                 }
                 Debug.Log("Swiped right");
@@ -116,15 +143,11 @@ public class SwipeMinigame : MonoBehaviour
             case (0, 1):
                 if (randomPosition == 1 && canGetScore)
                 {
-                    canGetScore = false;
-                    timer = 0;
-                    swipeDirection.text = "Great Job!";
-                    score++;
+                    SuccessfulSwipe();
                 }
                 else if (randomPosition == 4)
                 {
-                    score = 0;
-                    timer = 0;
+                    ResetGame();
                     ShowDirection();
                 }
                 Debug.Log("Swiped up");
@@ -132,15 +155,11 @@ public class SwipeMinigame : MonoBehaviour
             case (-1, 0):
                 if (randomPosition == 2 && canGetScore)
                 {
-                    canGetScore = false;
-                    timer = 0;
-                    swipeDirection.text = "Great Job!";
-                    score++;
+                    SuccessfulSwipe();
                 }
                 else if (randomPosition == 4)
                 {
-                    score = 0;
-                    timer = 0;
+                    ResetGame();
                     ShowDirection();
                 }
                 Debug.Log("Swiped left");
@@ -148,15 +167,11 @@ public class SwipeMinigame : MonoBehaviour
             case (0, -1):
                 if (randomPosition == 3 && canGetScore)
                 {
-                    canGetScore = false;
-                    timer = 0;
-                    swipeDirection.text = "Great Job!";
-                    score++;
+                    SuccessfulSwipe();
                 }
                 else if (randomPosition == 4)
                 {
-                    score = 0;
-                    timer = 0;
+                    ResetGame();
                     ShowDirection();
                 }
                 Debug.Log("Swiped down");

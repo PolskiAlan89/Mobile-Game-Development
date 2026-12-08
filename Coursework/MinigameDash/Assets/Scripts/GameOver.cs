@@ -1,5 +1,7 @@
 using TMPro;
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameOver : MonoBehaviour
 {
@@ -12,5 +14,13 @@ public class GameOver : MonoBehaviour
         finalScoreText.text = score.ToString() + " SCORE";
     }
 
+    public void RestartButton()
+    {
+        SceneManager.LoadScene("SwipeMinigame");
+    }
 
+    public void MenuButton()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
 }

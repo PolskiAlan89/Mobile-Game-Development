@@ -69,13 +69,19 @@ public class SwipeMinigame : MonoBehaviour
             GameOver();
         }
 
+        if (!gameOver)
+        {
+            scoreText.text = "Score: " + score;
+        }
+        else
+        {
+            scoreText.text = "";
+            swipeDirection.text = "";
+        }
+
         if (swipeDirection.text == "Great Job!")
         {
             swipeDirection.color = Color.green;
-        }
-        else if (randomPosition == 4)
-        {
-            swipeDirection.color = Color.red;
         }
         else
         {
@@ -89,8 +95,6 @@ public class SwipeMinigame : MonoBehaviour
                     CheckSwipe(touch);
                 }
         }
-
-        scoreText.text = "Score: " + score;
     }
 
     void ShowDirection() // Determining which direction should be next
@@ -117,14 +121,14 @@ public class SwipeMinigame : MonoBehaviour
         }
     }
 
-    void ResetGame()
-    {
-        score = 0;
-        timer = 0;
-        intermissionTimer = 0;
-        difficulty = 0.9f;
-        gameOver = false;
-    }
+    //void ResetGame()
+    //{
+    //    score = 0;
+    //    timer = 0;
+    //    intermissionTimer = 0;
+    //    difficulty = 0.9f;
+    //    gameOver = false;
+    //}
 
     void SuccessfulSwipe()
     {
@@ -138,8 +142,6 @@ public class SwipeMinigame : MonoBehaviour
     void GameOver()
     {
         gameOverScript.EndGame(score);
-        //swipeDirection.text = "Game Over! Too Slow!";
-        //randomPosition = 4;
         gameOver = true;
     }
 
@@ -152,11 +154,6 @@ public class SwipeMinigame : MonoBehaviour
                 {
                     SuccessfulSwipe();
                 }
-                else if (randomPosition == 4)
-                {
-                    ResetGame();
-                    ShowDirection();
-                }
                 else if (randomPosition != 0 && canGetScore)
                 {
                     GameOver();
@@ -167,11 +164,6 @@ public class SwipeMinigame : MonoBehaviour
                 if (randomPosition == 1 && canGetScore)
                 {
                     SuccessfulSwipe();
-                }
-                else if (randomPosition == 4)
-                {
-                    ResetGame();
-                    ShowDirection();
                 }
                 else if (randomPosition != 0 && canGetScore)
                 {
@@ -184,11 +176,6 @@ public class SwipeMinigame : MonoBehaviour
                 {
                     SuccessfulSwipe();
                 }
-                else if (randomPosition == 4)
-                {
-                    ResetGame();
-                    ShowDirection();
-                }
                 else if (randomPosition != 0 && canGetScore)
                 {
                     GameOver();
@@ -199,11 +186,6 @@ public class SwipeMinigame : MonoBehaviour
                 if (randomPosition == 3 && canGetScore)
                 {
                     SuccessfulSwipe();
-                }
-                else if (randomPosition == 4)
-                {
-                    ResetGame();
-                    ShowDirection();
                 }
                 else if (randomPosition != 0 && canGetScore)
                 {

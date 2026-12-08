@@ -1,8 +1,10 @@
 using System.Collections;
 using TMPro;
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem.EnhancedTouch;
+using UnityEngine.Rendering;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
@@ -12,14 +14,17 @@ public class SwipeMinigame : MonoBehaviour
     const float minSwipeDp = 50f;
     const float maxSwipeTime = 1f;
     float timer;
+    float intermissionTimer;
     float positionCooldown = 0.5f;
     float difficulty = 0.9f;
     float failTime;
     int randomPosition;
     int score;
     bool canGetScore = true;
+    bool gameOver = false;
     public TextMeshProUGUI swipeDirection;
     public TextMeshProUGUI scoreText;
+    public GameOver gameOverScript;
 
     private void OnEnable()
     {
@@ -42,18 +47,26 @@ public class SwipeMinigame : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        timer += Time.deltaTime;
 
-        if (timer >= positionCooldown && !canGetScore)
+        if (canGetScore && !gameOver)
+        {
+            timer += Time.deltaTime;
+        }
+        else if (!canGetScore && !gameOver)
+        {
+            intermissionTimer += Time.deltaTime;
+        }
+
+        if (intermissionTimer >= positionCooldown && !canGetScore)
         {
             timer = 0;
+            intermissionTimer = 0;
             ShowDirection();
         }
 
         if (timer >= failTime && canGetScore)
         {
-            swipeDirection.text = "Game Over! Too Slow!";
-            randomPosition = 4;
+            GameOver();
         }
 
         if (swipeDirection.text == "Great Job!")
@@ -71,11 +84,6 @@ public class SwipeMinigame : MonoBehaviour
 
         foreach (var touch in Touch.activeTouches)
         {
-                //if (touch.phase == TouchPhase.Began)
-                //{
-                //    startPosition = touch.screenPosition;
-                //}
-
                 if (touch.phase == TouchPhase.Moved) // Check if finger has moved
                 {
                     CheckSwipe(touch);
@@ -113,15 +121,26 @@ public class SwipeMinigame : MonoBehaviour
     {
         score = 0;
         timer = 0;
+        intermissionTimer = 0;
         difficulty = 0.9f;
+        gameOver = false;
     }
 
     void SuccessfulSwipe()
     {
         canGetScore = false;
         timer = 0;
+        intermissionTimer = 0;
         swipeDirection.text = "Great Job!";
         score++;
+    }
+
+    void GameOver()
+    {
+        gameOverScript.EndGame(score);
+        //swipeDirection.text = "Game Over! Too Slow!";
+        //randomPosition = 4;
+        gameOver = true;
     }
 
     void OnSwipe(Vector2 vector2) // Giving score if player swipes in the right direction
@@ -138,6 +157,10 @@ public class SwipeMinigame : MonoBehaviour
                     ResetGame();
                     ShowDirection();
                 }
+                else if (randomPosition != 0 && canGetScore)
+                {
+                    GameOver();
+                }
                 Debug.Log("Swiped right");
                 break;
             case (0, 1):
@@ -149,6 +172,10 @@ public class SwipeMinigame : MonoBehaviour
                 {
                     ResetGame();
                     ShowDirection();
+                }
+                else if (randomPosition != 0 && canGetScore)
+                {
+                    GameOver();
                 }
                 Debug.Log("Swiped up");
                 break;
@@ -162,6 +189,10 @@ public class SwipeMinigame : MonoBehaviour
                     ResetGame();
                     ShowDirection();
                 }
+                else if (randomPosition != 0 && canGetScore)
+                {
+                    GameOver();
+                }
                 Debug.Log("Swiped left");
                 break;
             case (0, -1):
@@ -173,6 +204,10 @@ public class SwipeMinigame : MonoBehaviour
                 {
                     ResetGame();
                     ShowDirection();
+                }
+                else if (randomPosition != 0 && canGetScore)
+                {
+                    GameOver();
                 }
                 Debug.Log("Swiped down");
                 break;

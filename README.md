@@ -8,11 +8,11 @@ This version of the game currently only has 1 minigame, with more planned in the
 2. Open the settings menu on your iPhone
 3. Go to the Privacy & Security menu
 4. Go to Developer Mode and toggle it on, you may need to restart your iPhone afterwards
-5a. Open this link on Safari on your iPhone: https://builds.rdsoftware.uk/i/rLF4C-tYXIXxjucXoyt4-bIO
-5b. Alternatively, scan this QR code
+5. Open this link on Safari on your iPhone: https://builds.rdsoftware.uk/i/rLF4C-tYXIXxjucXoyt4-bIO
+6. Alternatively, scan this QR code with your iPhone:
 <img width="232" height="235" alt="image" src="https://github.com/user-attachments/assets/0215a67a-2bb2-4645-b227-eaac5e5564b1" />
 
-6. Tap install once you are on the website and confirm/trust any popups that show up
+7. Tap install once you are on the website and confirm/trust any popups that show up
 
 # Assets Used
 - [Jersey 10 Font](https://fonts.google.com/specimen/Jersey+10+Charted?preview.script=Latn) - SIL Open Font License

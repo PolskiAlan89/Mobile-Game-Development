@@ -22,6 +22,7 @@ public class SwipeMinigame : MonoBehaviour
     int score;
     bool canGetScore = true;
     bool gameOver = false;
+        public static bool isGamePaused = false;
     public TextMeshProUGUI swipeDirection;
     public TextMeshProUGUI scoreText;
     public GameOver gameOverScript;

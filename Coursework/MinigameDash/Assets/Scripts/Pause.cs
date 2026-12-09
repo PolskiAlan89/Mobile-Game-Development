@@ -13,6 +13,12 @@ public class Pause : MonoBehaviour
         Time.timeScale = 0f;
     }
 
+    private void OnApplicationFocus(bool focus)
+    {
+        isGamePaused = true;
+        pauseMenu.SetActive(true);
+        Time.timeScale = 0f;
+    }
     public void Resume()
     {
         pauseMenu.SetActive(false);

@@ -569,7 +569,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1572632912}
+      - m_Target: {fileID: 1866039823}
         m_TargetAssemblyTypeName: Pause, Assembly-CSharp
         m_MethodName: Resume
         m_Mode: 1
@@ -1218,7 +1218,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1572632912}
+      - m_Target: {fileID: 1866039823}
         m_TargetAssemblyTypeName: Pause, Assembly-CSharp
         m_MethodName: MenuButton
         m_Mode: 1
@@ -1692,7 +1692,6 @@ GameObject:
   - component: {fileID: 1572632911}
   - component: {fileID: 1572632914}
   - component: {fileID: 1572632913}
-  - component: {fileID: 1572632912}
   m_Layer: 5
   m_Name: PauseBackground
   m_TagString: Untagged
@@ -1722,19 +1721,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1572632912
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572632910}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97c3e9db7275a214cad3ba8b720c935d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  pauseMenu: {fileID: 1572632910}
 --- !u!114 &1572632913
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1995,6 +1981,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1866039822}
   - component: {fileID: 1866039821}
+  - component: {fileID: 1866039823}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -2032,6 +2019,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1866039823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866039820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97c3e9db7275a214cad3ba8b720c935d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pause
+  pauseMenu: {fileID: 1572632910}
 --- !u!1 &1905702401
 GameObject:
   m_ObjectHideFlags: 0

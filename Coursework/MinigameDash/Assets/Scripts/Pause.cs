@@ -6,23 +6,24 @@ public class Pause : MonoBehaviour
 {
     public static bool isGamePaused = false;
     public GameObject pauseMenu;
+    public GameObject gameOverMenu;
 
     private void OnApplicationPause(bool pause)
     {
-        isGamePaused = true;
+        if (!gameOverMenu.activeInHierarchy)
+        {
+            isGamePaused = true;
+        }
     }
 
     public void Resume()
     {
-        pauseMenu.SetActive(false);
         isGamePaused = false;
-        Time.timeScale = 1f;
     }
 
     public void MenuButton()
     {
         isGamePaused = false;
-        Time.timeScale = 1f;
         SceneManager.LoadScene("MainMenu");
     }
 
@@ -32,6 +33,11 @@ public class Pause : MonoBehaviour
         {
             pauseMenu.SetActive(true);
             Time.timeScale = 0f;
+        }
+        else if (!isGamePaused)
+        {
+            pauseMenu.SetActive(false);
+            Time.timeScale = 1f;
         }
     }
 }

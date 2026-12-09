@@ -21,8 +21,7 @@ public class SwipeMinigame : MonoBehaviour
     int randomPosition;
     int score;
     bool canGetScore = true;
-    bool gameOver = false;
-        public static bool isGamePaused = false;
+    public bool gameOver = false;
     public TextMeshProUGUI swipeDirection;
     public TextMeshProUGUI scoreText;
     public GameOver gameOverScript;
@@ -91,7 +90,7 @@ public class SwipeMinigame : MonoBehaviour
 
         foreach (var touch in Touch.activeTouches)
         {
-                if (touch.phase == TouchPhase.Moved) // Check if finger has moved
+                if (touch.phase == TouchPhase.Moved && !Pause.isGamePaused) // Check if finger has moved
                 {
                     CheckSwipe(touch);
                 }
@@ -121,15 +120,6 @@ public class SwipeMinigame : MonoBehaviour
             swipeDirection.text = "Swipe Down";
         }
     }
-
-    //void ResetGame()
-    //{
-    //    score = 0;
-    //    timer = 0;
-    //    intermissionTimer = 0;
-    //    difficulty = 0.9f;
-    //    gameOver = false;
-    //}
 
     void SuccessfulSwipe()
     {

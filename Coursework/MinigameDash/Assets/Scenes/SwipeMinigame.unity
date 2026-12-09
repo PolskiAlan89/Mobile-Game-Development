@@ -2001,6 +2001,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 432cd30cf3820a94087927561aa17dfa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  gameOver: 0
   swipeDirection: {fileID: 170831809}
   scoreText: {fileID: 963852277}
   gameOverScript: {fileID: 491686030}
@@ -2032,6 +2033,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pause
   pauseMenu: {fileID: 1572632910}
+  gameOverMenu: {fileID: 491686026}
 --- !u!1 &1905702401
 GameObject:
   m_ObjectHideFlags: 0

@@ -158,7 +158,7 @@ public class SwipeMinigame : MonoBehaviour
                 {
                     SuccessfulSwipe();
                 }
-                else if (randomPosition != 0 && canGetScore)
+                else if (randomPosition != 1 && canGetScore)
                 {
                     GameOver();
                 }
@@ -169,7 +169,7 @@ public class SwipeMinigame : MonoBehaviour
                 {
                     SuccessfulSwipe();
                 }
-                else if (randomPosition != 0 && canGetScore)
+                else if (randomPosition != 2 && canGetScore)
                 {
                     GameOver();
                 }
@@ -180,7 +180,7 @@ public class SwipeMinigame : MonoBehaviour
                 {
                     SuccessfulSwipe();
                 }
-                else if (randomPosition != 0 && canGetScore)
+                else if (randomPosition != 3 && canGetScore)
                 {
                     GameOver();
                 }

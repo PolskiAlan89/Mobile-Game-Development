@@ -127,12 +127,14 @@ public class SwipeMinigame : MonoBehaviour
         timer = 0;
         intermissionTimer = 0;
         swipeDirection.text = "Great Job!";
+        Handheld.Vibrate();
         score++;
     }
 
     void GameOver()
     {
         gameOverScript.EndGame(score);
+        Handheld.Vibrate();
         gameOver = true;
     }
 

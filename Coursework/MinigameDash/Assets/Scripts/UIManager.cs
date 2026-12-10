@@ -4,23 +4,8 @@ using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 public class UIManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void ChangeMinigame(int sceneID)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        foreach (var touch in Touch.activeTouches)
-        {
-            ChangeMinigame();
-        }
-    }
-
-    public void ChangeMinigame()
-    {
-        SceneManager.LoadScene("SwipeMinigame");
+        SceneManager.LoadScene(sceneID);
     }
 }

@@ -21,7 +21,7 @@ public class SwipeMinigame : MonoBehaviour
     int randomPosition;
     int score;
     bool canGetScore = true;
-    bool gameOver = false;
+    public bool gameOver = false;
     public TextMeshProUGUI swipeDirection;
     public TextMeshProUGUI scoreText;
     public GameOver gameOverScript;
@@ -90,7 +90,7 @@ public class SwipeMinigame : MonoBehaviour
 
         foreach (var touch in Touch.activeTouches)
         {
-                if (touch.phase == TouchPhase.Moved) // Check if finger has moved
+                if (touch.phase == TouchPhase.Moved && !Pause.isGamePaused) // Check if finger has moved
                 {
                     CheckSwipe(touch);
                 }
@@ -121,27 +121,20 @@ public class SwipeMinigame : MonoBehaviour
         }
     }
 
-    //void ResetGame()
-    //{
-    //    score = 0;
-    //    timer = 0;
-    //    intermissionTimer = 0;
-    //    difficulty = 0.9f;
-    //    gameOver = false;
-    //}
-
     void SuccessfulSwipe()
     {
         canGetScore = false;
         timer = 0;
         intermissionTimer = 0;
         swipeDirection.text = "Great Job!";
+        Handheld.Vibrate();
         score++;
     }
 
     void GameOver()
     {
         gameOverScript.EndGame(score);
+        Handheld.Vibrate();
         gameOver = true;
     }
 
@@ -165,7 +158,7 @@ public class SwipeMinigame : MonoBehaviour
                 {
                     SuccessfulSwipe();
                 }
-                else if (randomPosition != 0 && canGetScore)
+                else if (randomPosition != 1 && canGetScore)
                 {
                     GameOver();
                 }
@@ -176,7 +169,7 @@ public class SwipeMinigame : MonoBehaviour
                 {
                     SuccessfulSwipe();
                 }
-                else if (randomPosition != 0 && canGetScore)
+                else if (randomPosition != 2 && canGetScore)
                 {
                     GameOver();
                 }
@@ -187,7 +180,7 @@ public class SwipeMinigame : MonoBehaviour
                 {
                     SuccessfulSwipe();
                 }
-                else if (randomPosition != 0 && canGetScore)
+                else if (randomPosition != 3 && canGetScore)
                 {
                     GameOver();
                 }

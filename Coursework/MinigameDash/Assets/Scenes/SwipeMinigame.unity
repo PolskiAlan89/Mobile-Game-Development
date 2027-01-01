@@ -486,6 +486,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   finalScoreText: {fileID: 853348456}
+  highScoreText: {fileID: 6157054548481664337, guid: f47fc7d97162db149bc088727df8a5a8, type: 3}
+  swipeMinigame: {fileID: 1866039821}
 --- !u!1 &648160309
 GameObject:
   m_ObjectHideFlags: 0

@@ -138,6 +138,21 @@ public class SwipeMinigame : MonoBehaviour
         gameOver = true;
     }
 
+    public void HighScoreUpdate()
+    {
+        if (PlayerPrefs.HasKey("SavedHighscore"))
+        {
+            if (score > PlayerPrefs.GetInt("SavedHighscore"))
+            {
+                PlayerPrefs.SetInt("SavedHighscore", score);
+            }
+        }
+        else
+        {
+            PlayerPrefs.SetInt("SavedHighscore", score);
+        }
+    }
+
     void OnSwipe(Vector2 vector2) // Giving score if player swipes in the right direction
     {
         switch (vector2.x, vector2.y)
